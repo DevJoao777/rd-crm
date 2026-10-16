@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1B2330"/><stop offset=".6" stop-color="#5B4A4A"/><stop offset="1" stop-color="#C98E62"/>
+  </linearGradient>
+  <linearGradient id="agua" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3F7C8C"/><stop offset="1" stop-color="#9CC9CF"/>
+  </linearGradient>
+  <radialGradient id="brilho" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#F3C98B" stop-opacity=".55"/><stop offset="1" stop-color="#F3C98B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sombra" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+  </linearGradient>
+</defs>
+  <rect width="1600" height="1000" fill="#E9E4DC"/>
+  <rect x="120" y="120" width="1000" height="600" fill="url(#ceu)"/>
+  
+<g transform="translate(820 720) scale(1.1)" fill="#0B0C0B">
+  <path d="M0 0 C 6 -120, 10 -240, 4 -360 L 14 -360 C 20 -240, 16 -120, 12 0 Z"/>
+  <path d="M9 -360 C -60 -380, -120 -350, -160 -300 C -100 -340, -50 -345, 9 -352 Z"/>
+  <path d="M9 -360 C 70 -390, 140 -360, 170 -310 C 110 -345, 60 -350, 9 -352 Z"/>
+  <path d="M9 -362 C -20 -420, -80 -440, -120 -430 C -70 -420, -30 -400, 9 -358 Z"/>
+  <path d="M9 -362 C 40 -420, 100 -440, 140 -425 C 90 -418, 50 -400, 9 -358 Z"/>
+</g>
+  <g stroke="#2A2B2E" stroke-width="10"><line x1="453" y1="120" x2="453" y2="720"/><line x1="786" y1="120" x2="786" y2="720"/></g>
+  <rect x="120" y="110" width="1000" height="14" fill="#2A2B2E"/>
+  <rect y="720" width="1600" height="280" fill="#CFC8BC"/>
+  <rect y="720" width="1600" height="6" fill="#000" opacity=".12"/>
+  <rect x="1180" y="0" width="420" height="720" fill="#8A5E3B"/>
+  <rect x="1188" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1211" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1234" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1257" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1280" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1303" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1326" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1349" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1372" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1395" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1418" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1441" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1464" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1487" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1510" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1533" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1556" y="0" width="10" height="720" fill="#000" opacity=".16"/><rect x="1579" y="0" width="10" height="720" fill="#000" opacity=".16"/>
+  <rect x="300" y="700" width="760" height="120" rx="14" fill="#3B3A37"/>
+  <rect x="300" y="640" width="760" height="80" rx="14" fill="#46443F"/>
+  <rect x="440" y="860" width="420" height="40" rx="6" fill="#2A2B2E"/>
+  <line x1="1330" y1="0" x2="1330" y2="330" stroke="#1A1A1A" stroke-width="3"/>
+  <ellipse cx="1330" cy="350" rx="70" ry="26" fill="#F3C98B"/>
+  <circle cx="1330" cy="420" r="160" fill="url(#brilho)"/></svg>

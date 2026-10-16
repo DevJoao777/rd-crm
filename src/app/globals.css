@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Varre todo o src explicitamente (o cache do Turbopack às vezes perde pastas novas). */
+@source "..";
+
+/*
+ * RD CRM — design system, alinhado a Identidade visual/BRAND.md (fonte única da marca)
+ * Documentação: docs/design-system.md · Vitrine viva: /design
+ *
+ * Regras da marca aplicadas aqui:
+ *   - só as cores da seção 4 do BRAND.md (+ funcionais de sistema: erro e sucesso, dessaturadas)
+ *   - cantos retos (raio 0) e nenhuma sombra de UI
+ *   - Montserrat para tudo; Cormorant só em frases editoriais curtas e números grandes
+ *   - modo escuro (Grafite) é o padrão; o claro é opcional
+ */
+
+@custom-variant dark (&:is(.dark *));
+/* claro: modo claro opcional, ou área .tema-claro dentro do escuro */
+@custom-variant claro {
+  &:where(:root:not(.dark) *):not(:where(.dark *)) {
+    @slot;
+  }
+  &:where(.tema-claro *) {
+    @slot;
+  }
+}
+
+/* ─── 1. Paleta da marca ─────────────────────────────────────────────── */
+:root {
+  --rd-grafite: #0d0e10;
+  --rd-carvao: #1a1c1f;
+  --rd-pedra: #9a9488;
+  --rd-nevoa: #c9c6c0;
+  --rd-marfim: #f2efea;
+  --rd-champanhe: #b59e7a;
+  /* variantes para fundo claro (BRAND 4.2) */
+  --rd-champanhe-escuro: #7d6a4c;
+  --rd-texto-claro: #4a4845;
+  --rd-legenda-claro: #6c6a66;
+  /* funcionais de sistema (BRAND 4.2) */
+  --rd-erro: #b4533f;
+  --rd-sucesso: #6e8a6a;
+}
+
+/* ─── 2. Modo claro (opcional) — Marfim/branco com as variantes da seção 4.2
+ * .tema-claro força o claro dentro de uma área escura (usado em /design). */
+:root,
+.tema-claro {
+  --bg: var(--rd-marfim);
+  --surface-1: rgb(13 14 16 / 0.035); /* faixas, colunas, hover */
+  --surface-2: #ffffff; /* cards */
+  --surface-3: #ffffff; /* popovers, modais */
+  --ink-1: var(--rd-grafite); /* títulos — 16,8:1 */
+  --ink-2: var(--rd-texto-claro); /* texto corrido — 7,9:1 */
+  --ink-3: var(--rd-legenda-claro); /* legendas — 4,7:1 */
+  --line: rgb(0 0 0 / 0.1);
+  --line-strong: rgb(0 0 0 / 0.2);
+
+  --brand: var(--rd-grafite); /* botão em fundo claro: fundo Grafite */
+  --brand-ink: var(--rd-marfim);
+  --accent: var(--rd-champanhe-escuro);
+  --accent-ink: var(--rd-champanhe-escuro); /* acento como texto — 4,5:1 */
+  --accent-soft: rgb(125 106 76 / 0.08);
+
+  /* Semânticas: erro, sucesso e champanhe (alerta). Nada além disso. */
+  --sla: #ac4e3b; /* erro escurecido o mínimo para 4,7:1 sobre Marfim (o #B4533F dá 4,3) */
+  --sla-soft: transparent;
+  --atencao: var(--rd-champanhe-escuro);
+  --atencao-soft: transparent;
+  --quente: var(--rd-champanhe-escuro);
+  --morna: var(--rd-texto-claro);
+  --fria: var(--rd-legenda-claro);
+  --visita: var(--rd-grafite);
+  --visita-soft: transparent;
+  --ganho: #4f6a4c; /* sucesso escurecido para texto em fundo claro */
+  --ganho-soft: transparent;
+  --perdido: var(--rd-legenda-claro);
+}
+
+/* ─── 2b. Modo escuro — padrão da marca (BRAND 8: Sistema/CRM) ──────────
+ * Grafite 55% · Carvão 15% · Marfim 15% · Pedra 10% · Champanhe ≤ 5%.
+ * Elevação só por superfície Carvão + borda branca 8–14% (sem sombras). */
+.dark {
+  --bg: var(--rd-grafite);
+  --surface-1: rgb(242 239 234 / 0.03);
+  --surface-2: var(--rd-carvao);
+  --surface-3: var(--rd-carvao);
+  --ink-1: var(--rd-marfim); /* 16,8:1 */
+  --ink-2: var(--rd-nevoa); /* 11,3:1 */
+  --ink-3: var(--rd-pedra); /* 6,4:1 */
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+
+  --brand: var(--rd-champanhe);
+  --brand-ink: var(--rd-grafite);
+  --accent: var(--rd-champanhe);
+  --accent-ink: var(--rd-champanhe); /* 7,5:1 */
+  --accent-soft: rgb(181 158 122 / 0.08);
+
+  --sla: #c96a55; /* erro clareado o mínimo para 4,6:1 sobre Carvão (o #B4533F dá 3,5) */
+  --sla-soft: transparent;
+  --atencao: var(--rd-champanhe);
+  --atencao-soft: transparent;
+  --quente: var(--rd-champanhe);
+  --morna: var(--rd-nevoa);
+  --fria: var(--rd-pedra);
+  --visita: var(--rd-marfim);
+  --visita-soft: transparent;
+  --ganho: #8aa486; /* sucesso clareado para 6,3:1 sobre Carvão (o #6E8A6A dá 4,5 no limite) */
+  --ganho-soft: transparent;
+  --perdido: var(--rd-pedra);
+}
+
+/* ─── 3. Ponte para o shadcn ─────────────────────────────────────────── */
+:root,
+.dark,
+.tema-claro {
+  --background: var(--bg);
+  --foreground: var(--ink-1);
+  --card: var(--surface-2);
+  --card-foreground: var(--ink-1);
+  --popover: var(--surface-3);
+  --popover-foreground: var(--ink-1);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--surface-1);
+  --secondary-foreground: var(--ink-1);
+  --muted: var(--surface-1);
+  --muted-foreground: var(--ink-3);
+  --accent-shadcn: var(--surface-1);
+  --destructive: var(--sla);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--accent);
+  --radius: 0;
+}
+
+@theme inline {
+  /* Cores utilitárias: bg-surface-2, text-ink-3, border-line, text-sla … */
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-champanhe: var(--accent);
+  --color-champanhe-ink: var(--accent-ink);
+  --color-champanhe-soft: var(--accent-soft);
+  --color-sla: var(--sla);
+  --color-sla-soft: var(--sla-soft);
+  --color-atencao: var(--atencao);
+  --color-atencao-soft: var(--atencao-soft);
+  --color-quente: var(--quente);
+  --color-morna: var(--morna);
+  --color-fria: var(--fria);
+  --color-visita: var(--visita);
+  --color-visita-soft: var(--visita-soft);
+  --color-ganho: var(--ganho);
+  --color-ganho-soft: var(--ganho-soft);
+  --color-perdido: var(--perdido);
+  --color-grafite: var(--rd-grafite);
+  --color-marfim: var(--rd-marfim);
+  --color-pedra: var(--rd-pedra);
+  --color-nevoa: var(--rd-nevoa);
+  --color-champanhe-fixo: var(--rd-champanhe); /* sobre fotos: sempre o champanhe do escuro */
+  --color-erro-fixo: #c96a55;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-shadcn);
+  --color-accent-foreground: var(--ink-1);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Tipografia (BRAND 5): só Montserrat e Cormorant Garamond */
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-heading: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+
+  /* Cantos retos (BRAND 0.7): todo raio é 0 */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  /* Sem sombras de UI (BRAND 6) */
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: none;
+
+  /* Movimento: sutil, ease-out, sem bounce */
+  --ease-out-rd: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-concluir: concluir 400ms var(--ease-out-rd);
+  --animate-pulso-sla: pulso-sla 2s ease-in-out infinite;
+  --animate-entrada: entrada 450ms var(--ease-out-rd) both;
+}
+
+@keyframes concluir {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+@keyframes pulso-sla {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ─── Escala tipográfica (BRAND 5) ───────────────────────────────────── */
+
+/* Destaque editorial: Cormorant 400 itálico, frases curtas (≤ 2 linhas) */
+@utility t-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.875rem; /* 30 → 44 */
+  line-height: 1.1;
+  @media (width >= 48rem) {
+    font-size: 2.75rem;
+  }
+}
+/* H1: Montserrat 600, caixa alta, tracking 0,16em */
+@utility t-titulo {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.75rem; /* 28 → 44 */
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 2.75rem;
+  }
+}
+/* H3: Montserrat 600, caixa alta, tracking 0,25em, 13px */
+@utility t-subtitulo {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+/* Rótulo de seção: Montserrat 400, caixa alta, tracking 0,45em, Champanhe */
+@utility t-rotulo {
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+}
+/* Legenda / metadado / rótulos de UI: 400, caixa alta, tracking 0,2em */
+@utility t-secao {
+  font-weight: 400;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@utility t-corpo {
+  font-size: 0.9375rem; /* 15 */
+  line-height: 1.6;
+}
+@utility t-legenda {
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+}
+@utility t-valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Números grandes (KPIs, valores de destaque): Cormorant 400, Champanhe */
+@utility t-kpi {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--accent-ink);
+}
+/* Linha-viga: 64 × 1px Champanhe acima de títulos (grafismo da marca) */
+@utility linha-viga {
+  &::before {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin-bottom: 1.25rem;
+    background: var(--accent);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink-1 t-corpo antialiased;
+    font-feature-settings: "lnum";
+  }
+  /* Texto corrido: 300 sobre escuro, 400 sobre claro (BRAND 5) */
+  .dark body {
+    font-weight: 300;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Ícones lineares de traço fino (BRAND 6) */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
