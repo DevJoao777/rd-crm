@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "50mb" }, // upload de fotos dos imóveis
     proxyClientMaxBodySize: "50mb",
+    agentUpgrade: "security",
   },
   async headers() {
     return [
